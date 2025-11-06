@@ -40,9 +40,9 @@ class CartStorage {
     if (!this.isClient) return
 
     try {
-      const { data } = await api.get('/cart')
+      const { data } = await api.get<{ items: StorageCartItem[] }>('/cart')
       if (data?.items) {
-        this.setStorage(data.items.map(item => ({
+        this.setStorage(data.items.map((item: StorageCartItem) => ({
           ...item,
           addedAt: Date.now()
         })))
