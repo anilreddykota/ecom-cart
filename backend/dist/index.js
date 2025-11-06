@@ -6,9 +6,9 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = __importDefault(require("express"));
 const cors_1 = __importDefault(require("cors"));
 const dotenv_1 = __importDefault(require("dotenv"));
-const experiences_1 = __importDefault(require("./routes/experiences"));
-const bookings_1 = __importDefault(require("./routes/bookings"));
-const promo_1 = __importDefault(require("./routes/promo"));
+const products_1 = __importDefault(require("./routes/products"));
+const cart_1 = __importDefault(require("./routes/cart"));
+const checkout_1 = __importDefault(require("./routes/checkout"));
 dotenv_1.default.config();
 const app = (0, express_1.default)();
 const port = process.env.PORT || 3001;
@@ -16,9 +16,9 @@ const port = process.env.PORT || 3001;
 app.use((0, cors_1.default)());
 app.use(express_1.default.json());
 // Routes
-app.use('/api/experiences', experiences_1.default);
-app.use('/api/bookings', bookings_1.default);
-app.use('/api/promo', promo_1.default);
+app.use('/api/products', products_1.default);
+app.use('/api/cart', cart_1.default);
+app.use('/api/checkout', checkout_1.default);
 app.listen(port, () => {
     console.log(`Server is running on port ${port}`);
 });
